@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Number Systems - Joanna's Digital Notes</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #3498db;
+            --bg-color: #f8f9fa;
+            --text-color: #333;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            background: #fff;
+            padding: 30px 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            margin-bottom: 20px;
+        }
+
+        nav a {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        h1, h2, h3 {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--bg-color);
+            padding-bottom: 5px;
+        }
+
+        .pro-tip {
+            background-color: #e8f4f8;
+            border-left: 4px solid var(--accent-color);
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        code {
+            background-color: #eee;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-family: monospace;
+            color: #d63031;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <nav>
+            <a href="index.html">← Back to Dashboard</a>
+        </nav>
+
+        <h1>Module 1: Number Systems & Codes</h1>
+        <p>A solid grasp of number systems is the absolute foundation of digital electronics and hardware design. This module covers the essential bases and codes used in computing.</p>
+
+        <h2>1. The Core Number Systems</h2>
+        <ul>
+            <li><strong>Decimal (Base-10):</strong> The standard human counting system. Digits: 0-9.</li>
+            <li><strong>Binary (Base-2):</strong> The language of digital logic. Digits: 0 and 1.</li>
+            <li><strong>Hexadecimal (Base-16):</strong> A compact way to represent binary. Digits: 0-9, A-F.</li>
+        </ul>
+
+        <div class="pro-tip">
+            <strong>Interview Context: Why do we care about Hexadecimal?</strong><br>
+            While logic gates operate in binary, humans use hex to read data quickly. If you are writing embedded C or assembly in Keil for an 8051 or ARM processor, you will constantly use hex to assign memory addresses and configure hardware registers (e.g., setting a port direction with <code>0xFF</code> is much easier to read than <code>11111111</code>).
+        </div>
+
+        <h2>2. Essential Conversions</h2>
+        <h3>Binary to Decimal</h3>
+        <p>Multiply each bit by 2 raised to its position index (starting from 0 on the right).</p>
+        <p>Example: 1011<sub>2</sub> = (1 × 2<sup>3</sup>) + (0 × 2<sup>2</sup>) + (1 × 2<sup>1</sup>) + (1 × 2<sup>0</sup>) = 8 + 0 + 2 + 1 = 11<sub>10</sub></p>
+
+        <h3>Hexadecimal to Binary</h3>
+        <p>Expand each hex digit into its 4-bit binary equivalent.</p>
+        <p>Example: 2A<sub>16</sub> = (0010) (1010) = 00101010<sub>2</sub></p>
+
+        <h2>3. Important Digital Codes</h2>
+        <table>
+            <tr>
+                <th>Decimal</th>
+                <th>Binary</th>
+                <th>BCD (8421)</th>
+                <th>Gray Code</th>
+            </tr>
+            <tr>
+                <td>0</td>
+                <td>0000</td>
+                <td>0000</td>
+                <td>0000</td>
+            </tr>
+            <tr>
+                <td>1</td>
+                <td>0001</td>
+                <td>0001</td>
+                <td>0001</td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>0010</td>
+                <td>0010</td>
+                <td>0011</td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td>0011</td>
+                <td>0011</td>
+                <td>0010</td>
+            </tr>
+        </table>
+
+        <h3>Binary-Coded Decimal (BCD)</h3>
+        <p>Each decimal digit is represented by a 4-bit binary sequence. It is highly useful in hardware interfaces, like driving a 7-segment display.</p>
+
+        <h3>Gray Code (Unit Distance Code)</h3>
+        <p>Only one bit changes between successive values. This is incredibly important in digital hardware to prevent spurious states (glitches) during transitions, commonly used in K-Maps and mechanical shaft encoders.</p>
+
+    </div>
+
+</body>
+</html>
